@@ -1,0 +1,38 @@
+extends ../layout
+
+block content
+  .form-box
+    h1= title
+    p.muted In program: #{program.name}
+
+    if error
+      .alert.alert-error= error
+
+    form(action=action method="POST")
+      label(for="name") Exercise name
+      input#name(type="text" name="name" required minlength="2" maxlength="80"
+                 placeholder="Incline Dumbbell Press" value=exercise.name)
+
+      label(for="muscleGroup") Muscle group
+      select#muscleGroup(name="muscleGroup")
+        each group in muscleGroups
+          option(value=group selected=(exercise.muscleGroup === group))= group
+
+      label(for="day") Day
+      select#day(name="day" required)
+        each day in days
+          option(value=day selected=(exercise.day === day))= day
+
+      .form-row
+        div
+          label(for="targetSets") Target sets
+          input#targetSets(type="number" name="targetSets" min="1" max="20"
+                           value=exercise.targetSets || 3)
+        div
+          label(for="targetReps") Target reps
+          input#targetReps(type="number" name="targetReps" min="1" max="100"
+                           value=exercise.targetReps || 10)
+
+      .form-actions
+        button.btn.btn-primary(type="submit") Save
+        a.btn.btn-ghost(href=`/programs/${program._id}`) Cancel

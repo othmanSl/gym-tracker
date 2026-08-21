@@ -1,0 +1,40 @@
+extends ../layout
+
+block content
+  .page-head
+    div
+      h1= program.name
+      if program.notes
+        p.muted= program.notes
+      p.meta #{exerciseCount} exercises
+    .page-actions
+      a.btn.btn-ghost(href=`/programs/${program._id}/edit`) Edit
+      form.inline(action=`/programs/${program._id}/delete` method="POST"
+                  onsubmit="return confirm('Delete this program? Its exercises and all their logged sessions will be deleted too.')")
+        button.btn.btn-danger(type="submit") Delete
+
+  //- One column per day. Empty days still show, so the week reads as a plan
+  //- rather than a list.
+  .week
+    each day in days
+      .day-col
+        .day-head
+          h3= day
+          a.add-link(href=`/exercises/new?program=${program._id}&day=${day}`) + Add
+
+        if byDay[day].length === 0
+          p.day-empty Rest day
+        else
+          each exercise in byDay[day]
+            .exercise-card
+              .exercise-top
+                strong= exercise.name
+                span.tag= exercise.muscleGroup
+              p.meta #{exercise.targetSets} x #{exercise.targetReps} target
+              .exercise-actions
+                a(href=`/logs/new/${exercise._id}`) Log
+                a(href=`/logs/exercise/${exercise._id}`) History
+                a(href=`/exercises/${exercise._id}/edit`) Edit
+                form.inline(action=`/exercises/${exercise._id}/delete` method="POST"
+                            onsubmit="return confirm('Delete this exercise and all its logged sessions?')")
+                  button.linkbtn(type="submit") Delete

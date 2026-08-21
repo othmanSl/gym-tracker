@@ -1,0 +1,25 @@
+extends ../layout
+
+block content
+  .auth-box
+    h1 Welcome back
+    p.muted Log in to track today's session.
+
+    //- Only rendered when the controller passed an error, so the same
+    //- template serves both the first visit and a failed attempt.
+    if error
+      .alert.alert-error= error
+
+    form(action="/login" method="POST")
+      label(for="email") Email
+      input#email(type="email" name="email" required value=form.email)
+
+      label(for="password") Password
+      input#password(type="password" name="password" required)
+
+      button.btn.btn-primary.btn-block(type="submit") Log in
+
+    p.auth-switch
+      | New here?
+      |  
+      a(href="/register") Create an account

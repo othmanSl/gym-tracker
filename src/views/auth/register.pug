@@ -1,0 +1,27 @@
+extends ../layout
+
+block content
+  .auth-box
+    h1 Create your account
+    p.muted Free, and takes about ten seconds.
+
+    if error
+      .alert.alert-error= error
+
+    form(action="/register" method="POST")
+      label(for="name") Name
+      input#name(type="text" name="name" required minlength="2" maxlength="50" value=form.name)
+
+      label(for="email") Email
+      input#email(type="email" name="email" required value=form.email)
+
+      label(for="password") Password
+      input#password(type="password" name="password" required minlength="8" maxlength="72")
+      p.hint At least 8 characters.
+
+      button.btn.btn-primary.btn-block(type="submit") Sign up
+
+    p.auth-switch
+      | Already have an account?
+      |  
+      a(href="/login") Log in

@@ -1,0 +1,43 @@
+extends ../layout
+
+block content
+  .form-box
+    h1 Log #{exercise.name}
+    p.muted Target: #{exercise.targetSets} sets x #{exercise.targetReps} reps
+
+    //- Showing last session turns the form into a target. This is the whole
+    //- idea of progressive overload: beat these numbers.
+    if lastEntry
+      .last-session
+        h4 Last session
+        p.meta= new Date(lastEntry.date).toDateString()
+        .set-chips
+          each set in lastEntry.sets
+            span.chip #{set.reps} x #{set.weight}
+        p.meta Volume: #{lastEntry.totalVolume}
+
+    if error
+      .alert.alert-error= error
+
+    form(action=`/logs/new/${exercise._id}` method="POST")
+      label(for="date") Date
+      input#date(type="date" name="date" value=today required)
+
+      p.label-like Sets
+      p.hint Leave a row blank to skip it.
+
+      //- Flat fields reps1/weight1, reps2/weight2 ... which the controller
+      //- reassembles into an array of sets.
+      each i in Array.from({ length: rows }, (_, n) => n + 1)
+        .set-row
+          span.set-num= i
+          input(type="number" name=`reps${i}` min="1" max="100" placeholder="reps")
+          span.times x
+          input(type="number" name=`weight${i}` min="0" max="1000" step="0.5" placeholder="weight")
+
+      label(for="notes") Notes (optional)
+      input#notes(type="text" name="notes" maxlength="300" placeholder="Felt strong, elbows tucked")
+
+      .form-actions
+        button.btn.btn-primary(type="submit") Save session
+        a.btn.btn-ghost(href=`/programs/${exercise.program}`) Cancel

@@ -1,0 +1,21 @@
+extends ../layout
+
+block content
+  .form-box
+    h1= title
+
+    if error
+      .alert.alert-error= error
+
+    form(action=action method="POST")
+      label(for="name") Program name
+      input#name(type="text" name="name" required minlength="2" maxlength="80"
+                 placeholder="Push Pull Legs" value=program.name)
+
+      label(for="notes") Notes (optional)
+      textarea#notes(name="notes" rows="3" maxlength="500"
+                     placeholder="6 days a week, rest on Sunday")= program.notes
+
+      .form-actions
+        button.btn.btn-primary(type="submit") Save
+        a.btn.btn-ghost(href="/programs") Cancel

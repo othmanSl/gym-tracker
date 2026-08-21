@@ -1,0 +1,784 @@
+/* Gym Tracker stylesheet. Plain hex values, no variables, no animations. */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f5f7;
+    color: #1f2937;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Layout */
+
+.container {
+    flex: 1;
+    width: 92%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 0 48px 0;
+}
+
+/* Navbar */
+
+.navbar {
+    background-color: #111827;
+    color: #ffffff;
+}
+
+.navbar-inner {
+    width: 92%;
+    max-width: 1100px;
+    margin: 0 auto;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.brand:hover {
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    gap: 22px;
+}
+
+.nav-links a {
+    color: #d1d5db;
+    font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-name {
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+
+/* Hamburger button. Hidden on desktop, shown at the mobile breakpoint.
+   The three spans are the three bars. */
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 38px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: #ffffff;
+    border-radius: 2px;
+}
+
+/* Turns the three bars into an X while the menu is open */
+.nav-toggle.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+}
+
+.nav-toggle.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* On desktop the panel is just a flex row holding the links and the user box */
+.nav-panel {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn:hover {
+    opacity: 0.88;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: #d1d5db;
+    border: 1px solid #4b5563;
+}
+
+.container .btn-ghost {
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.linkbtn {
+    background: none;
+    border: none;
+    color: #dc2626;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: inherit;
+    padding: 0;
+}
+
+.inline {
+    display: inline;
+}
+
+/* Page headings */
+
+.page-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.page-head h1 {
+    font-size: 1.7rem;
+}
+
+.page-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.muted {
+    color: #6b7280;
+}
+
+.meta {
+    color: #6b7280;
+    font-size: 0.87rem;
+}
+
+.hint {
+    color: #6b7280;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+}
+
+.label-like {
+    font-weight: 600;
+    margin-top: 14px;
+}
+
+/* Home page */
+
+.hero {
+    text-align: center;
+    padding: 46px 0 30px 0;
+}
+
+.hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.hero-sub {
+    color: #6b7280;
+    font-size: 1.05rem;
+    max-width: 560px;
+    margin: 0 auto 22px auto;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px;
+    margin-top: 34px;
+}
+
+.feature {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 22px;
+    border: 1px solid #e5e7eb;
+}
+
+.feature h3 {
+    margin-bottom: 8px;
+    color: #2563eb;
+}
+
+.feature p {
+    color: #6b7280;
+    font-size: 0.93rem;
+}
+
+/* Cards */
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+.card-link {
+    color: #1f2937;
+    display: block;
+}
+
+.card-link:hover {
+    border-color: #2563eb;
+    text-decoration: none;
+}
+
+.card-link h3 {
+    margin-bottom: 6px;
+}
+
+.error-card {
+    max-width: 520px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.error-card h1 {
+    margin-bottom: 10px;
+}
+
+.error-card p {
+    color: #6b7280;
+    margin-bottom: 18px;
+}
+
+/* Empty states */
+
+.empty {
+    background-color: #ffffff;
+    border: 1px dashed #d1d5db;
+    border-radius: 10px;
+    padding: 44px 20px;
+    text-align: center;
+}
+
+.empty h3 {
+    margin-bottom: 6px;
+}
+
+.empty p {
+    color: #6b7280;
+    margin-bottom: 16px;
+}
+
+/* Week grid */
+
+.week {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.day-col {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px 10px;
+    min-height: 150px;
+}
+
+.day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.day-head h3 {
+    font-size: 0.86rem;
+    color: #374151;
+}
+
+.add-link {
+    font-size: 0.8rem;
+}
+
+.day-empty {
+    color: #9ca3af;
+    font-size: 0.82rem;
+    font-style: italic;
+}
+
+.exercise-card {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    padding: 9px;
+    margin-bottom: 8px;
+}
+
+.exercise-top {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.87rem;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #e0e7ff;
+    color: #3730a3;
+    border-radius: 10px;
+    padding: 1px 8px;
+    font-size: 0.72rem;
+    align-self: flex-start;
+}
+
+.exercise-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 0.78rem;
+}
+
+/* Forms */
+
+.form-box,
+.auth-box {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 30px;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.auth-box h1 {
+    margin-bottom: 4px;
+}
+
+.auth-box .muted {
+    margin-bottom: 18px;
+}
+
+.form-box h1 {
+    margin-bottom: 16px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 14px 0 5px 0;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    background-color: #ffffff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+.alert {
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.alert-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* Set logging */
+
+.set-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+}
+
+.set-num {
+    width: 22px;
+    color: #6b7280;
+    font-size: 0.85rem;
+}
+
+.times {
+    color: #9ca3af;
+}
+
+.last-session {
+    background-color: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.last-session h4 {
+    font-size: 0.9rem;
+    margin-bottom: 2px;
+}
+
+.set-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 7px 0;
+}
+
+.chip {
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-size: 0.82rem;
+}
+
+/* Progress table */
+
+.table {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    border-collapse: collapse;
+    overflow: hidden;
+}
+
+.table th,
+.table td {
+    padding: 11px 14px;
+    text-align: left;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.table th {
+    background-color: #f9fafb;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+
+.table td .tag {
+    margin-left: 8px;
+}
+
+/* Progress history bars */
+
+.history-row {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.history-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.volume {
+    color: #2563eb;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.bar-track {
+    background-color: #f3f4f6;
+    border-radius: 4px;
+    height: 10px;
+    margin-bottom: 8px;
+}
+
+.bar {
+    background-color: #2563eb;
+    border-radius: 4px;
+    height: 10px;
+}
+
+.note {
+    color: #6b7280;
+    font-size: 0.86rem;
+    font-style: italic;
+    margin-top: 4px;
+}
+
+/* Footer */
+
+.footer {
+    background-color: #111827;
+    color: #9ca3af;
+    text-align: center;
+    padding: 16px;
+    font-size: 0.85rem;
+}
+
+/* Progress table needs a scroll container on narrow screens */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Responsive
+   Two stages: tablets narrow the week grid, phones stack everything
+   into a single column and let the wide table scroll sideways. */
+
+@media (max-width: 900px) {
+    .week {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .card-grid,
+    .feature-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .page-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        width: 94%;
+        padding: 20px 0 36px 0;
+    }
+
+    /* Show the button and hide the panel until it is toggled open */
+    .nav-toggle {
+        display: flex;
+    }
+
+    .navbar-inner {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 0;
+    }
+
+    .nav-panel {
+        display: none;
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding-top: 10px;
+        margin-top: 8px;
+        border-top: 1px solid #374151;
+    }
+
+    .nav-panel.open {
+        display: flex;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    /* Full-width rows are much easier to hit with a thumb */
+    .nav-links a {
+        display: block;
+        padding: 11px 4px;
+        font-size: 1rem;
+    }
+
+    .nav-user {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .nav-user .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .user-name {
+        padding: 4px;
+    }
+
+    /* One day per row reads far better than seven cramped columns */
+    .week {
+        grid-template-columns: 1fr;
+    }
+
+    .day-col {
+        min-height: 0;
+    }
+
+    .card-grid,
+    .feature-grid,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 30px 0 20px 0;
+    }
+
+    .hero h1 {
+        font-size: 1.6rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .form-box,
+    .auth-box {
+        padding: 20px;
+    }
+
+    .page-head h1 {
+        font-size: 1.4rem;
+    }
+
+    .page-actions {
+        flex-wrap: wrap;
+    }
+
+    /* Bigger touch targets for the set inputs */
+    .set-row input {
+        padding: 11px 10px;
+    }
+
+    .table th,
+    .table td {
+        padding: 9px 10px;
+        white-space: nowrap;
+    }
+
+    .history-head {
+        flex-direction: column;
+        gap: 2px;
+    }
+}

@@ -1,0 +1,28 @@
+//- `user` comes from res.locals, set once by the attachUser middleware.
+//- Without that middleware this conditional would always be false.
+header.navbar
+  .navbar-inner
+    a.brand(href="/") Gym Tracker
+
+    //- Only rendered on small screens (CSS hides it above 640px).
+    //- aria-expanded tells screen readers whether the menu is open.
+    button.nav-toggle#navToggle(type="button" aria-label="Menu" aria-expanded="false")
+      span
+      span
+      span
+
+    //- On desktop this is a normal flex row. On mobile it is hidden until
+    //- the toggle adds the "open" class.
+    .nav-panel#navPanel
+      if user
+        nav.nav-links
+          a(href="/programs") Programs
+          a(href="/logs") Progress
+        .nav-user
+          span.user-name= user.name
+          form(action="/logout" method="POST")
+            button.btn.btn-ghost(type="submit") Log out
+      else
+        .nav-user
+          a.btn.btn-ghost(href="/login") Log in
+          a.btn.btn-primary(href="/register") Sign up

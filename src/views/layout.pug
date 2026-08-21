@@ -1,0 +1,18 @@
+//- The shared shell. Every other page starts with "extends layout" and fills
+//- the "block content" hole below.
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title #{title} - Gym Tracker
+    link(rel="stylesheet" href="/css/style.css")
+  body
+    include partials/navbar
+    main.container
+      block content
+    footer.footer
+      p Gym Tracker - built with Express, Pug and MongoDB
+
+    //- Loaded at the END of body so the elements it looks for already exist.
+    script(src="/js/nav.js")

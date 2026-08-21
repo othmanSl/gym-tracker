@@ -1,0 +1,33 @@
+extends ../layout
+
+block content
+  .page-head
+    h1 Progress
+
+  if rows.length === 0
+    .empty
+      h3 Nothing logged yet
+      p Open a program, pick an exercise and hit Log to record your first session.
+      a.btn.btn-primary(href="/programs") Go to programs
+  else
+    table.table
+      thead
+        tr
+          th Exercise
+          th Sessions
+          th Best volume
+          th Total volume
+          th Last session
+          th
+      tbody
+        each row in rows
+          tr
+            td
+              strong= row.exercise.name
+              span.tag= row.exercise.muscleGroup
+            td= row.sessions
+            td= row.bestVolume
+            td= row.totalVolume
+            td= new Date(row.lastDate).toDateString()
+            td
+              a(href=`/logs/exercise/${row.exercise._id}`) View

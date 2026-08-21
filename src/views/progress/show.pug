@@ -1,0 +1,34 @@
+extends ../layout
+
+block content
+  .page-head
+    div
+      h1= exercise.name
+      p.muted #{totalSessions} sessions logged - best volume #{peak}
+    .page-actions
+      a.btn.btn-primary(href=`/logs/new/${exercise._id}`) Log a session
+
+  if withBars.length === 0
+    .empty
+      h3 No sessions yet
+      a.btn.btn-primary(href=`/logs/new/${exercise._id}`) Log the first one
+  else
+    //- The bars are plain divs whose width is a percentage of the best
+    //- session. No chart library needed to see a trend.
+    .history
+      each row in withBars
+        .history-row
+          .history-head
+            strong= new Date(row.entry.date).toDateString()
+            span.volume Volume #{row.entry.totalVolume}
+          .bar-track
+            .bar(style=`width: ${row.barWidth}%`)
+          .set-chips
+            each set in row.entry.sets
+              span.chip #{set.reps} x #{set.weight}
+          p.meta Best set: #{row.bestSet.reps} x #{row.bestSet.weight}
+          if row.entry.notes
+            p.note= row.entry.notes
+          form.inline(action=`/logs/${row.entry._id}/delete` method="POST"
+                      onsubmit="return confirm('Delete this session?')")
+            button.linkbtn(type="submit") Delete session

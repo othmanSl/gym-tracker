@@ -1,0 +1,23 @@
+extends ../layout
+
+block content
+  .page-head
+    h1 My programs
+    a.btn.btn-primary(href="/programs/new") New program
+
+  if programs.length === 0
+    .empty
+      h3 No programs yet
+      p Start by creating one, then add the exercises that belong to it.
+      a.btn.btn-primary(href="/programs/new") Create your first program
+  else
+    .card-grid
+      each program in programs
+        a.card.card-link(href=`/programs/${program._id}`)
+          h3= program.name
+          if program.notes
+            p.muted= program.notes
+          p.meta
+            //- countByProgram is built in the controller with one grouped
+            //- query, rather than counting inside this loop.
+            span= (countByProgram[program._id.toString()] || 0) + ' exercises'
