@@ -2,6 +2,11 @@ node_modules/
 .env
 .env.*
 target/
+bin/
+.metadata/
+.recommenders/
 .classpath
 .project
 .settings/
+.apt_generated/
+.factorypath
